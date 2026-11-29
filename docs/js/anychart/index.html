@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnyChart package</title>
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="./css/anychart-ui.min.css">
+<style>
+:root{--bg:#fff;--bg-alt:#f6f6f6;--text:#323c44;--muted:#7c868e;--footer-link:#545f69;
+--brand:#2485d0;--brand-dark:#1f73b4;--brand-tint:#d5edff;--link:#1c75ba;--accent-green:#26a957;
+--accent-orange:#ff8207;--accent-red:#f0402e;--border:rgba(0,0,0,.1);--card-bg:#fff;
+--card-shadow:0 2px 4px rgba(0,0,0,.1);--radius:4px;--code-bg:#f6f6f6;
+--font:"Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.42857 var(--font);color:var(--text);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:var(--mono);font-size:13px}
+.wrap{max-width:1170px;margin:0 auto;padding:0 15px}
+header{background:var(--brand);border-bottom:1px solid var(--brand-dark);box-shadow:0 0 6px rgba(0,0,0,.175)}
+header .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header nav a{color:var(--brand-tint);text-transform:uppercase;margin-left:20px}
+.logo{display:block;height:28px;width:auto}
+.hero{padding:40px 0 10px}
+.hero h1{font-size:35px;font-weight:400;letter-spacing:-2px;line-height:1.28;margin:0}
+.hero p{font-size:20px;margin:10px 0 0;color:var(--muted)}
+.hero .version{font-size:15px}
+.products{padding-left:20px;margin:8px 0 14px}.products li{margin:6px 0}
+main{padding:30px 0 40px}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:15px;margin-bottom:20px}
+.intro{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.intro .card{margin:0}
+h2{font-size:27px;font-weight:500;margin:0 0 10px}
+.lead{font-size:17px;font-weight:300;margin:0 0 10px}
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:6px 0;border-bottom:1px solid var(--border)}
+.links li:last-child{border-bottom:0}
+.links a{font-weight:700}
+.links span{color:var(--muted)}
+.carousel{margin-top:20px}
+.carousel:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.slides{position:relative}
+.slide-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.slide-head h3{font-size:22px;font-weight:500;margin:0;display:flex;align-items:center;gap:10px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:2px}
+.caption{color:var(--muted);margin:0}
+.chart{height:420px;border:1px solid var(--border);border-radius:var(--radius)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--link);font-weight:700;text-transform:uppercase;width:max-content}
+details[open] .show,details:not([open]) .hide{display:none}
+details p{margin:8px 0}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin:0;overflow-x:auto;font-size:13px;line-height:1.45}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:15px}
+.controls button{font:700 15px var(--font);text-transform:uppercase;padding:6px 12px;border:0;border-radius:2px;cursor:pointer;background:#f3f3f3;color:#444;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.controls .dots button{width:12px;height:12px;padding:0;border-radius:50%;background:#c8c8c8;box-shadow:none;margin:0 4px}
+.controls .dots button[aria-current="true"]{background:var(--brand)}
+.controls button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.js .slide:not(.active){position:absolute;top:0;left:0;width:100%;visibility:hidden}
+.nojs .controls,.nojs .chart,.nojs .version{display:none}
+.nojs .slide+.slide{margin-top:30px}
+.note{background:#fff8e6;border:1px solid #f3d27a;border-radius:var(--radius);padding:10px 12px;margin:0 0 15px}
+footer{background:var(--bg-alt);padding:40px 0;font-size:13px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+footer .logo{opacity:.9}
+.foot-note{flex-basis:100%;margin:0;font-size:11px;color:var(--muted)}
+footer nav a{color:var(--footer-link);text-transform:uppercase;margin-left:20px}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.chart{height:360px}}
+@media (max-width:560px){header nav a{margin-left:10px;font-size:13px}footer nav a{margin:0 15px 0 0}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="https://www.anychart.com/" aria-label="AnyChart">
+    <img class="logo" src="data:image/png;base64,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" alt="AnyChart" width="117" height="28">
+  </a>
+  <nav><a href="https://docs.anychart.com/">Docs</a><a href="https://api.anychart.com/">API</a><a href="https://playground.anychart.com/">Playground</a><a href="https://www.anychart.com/buy/">Buy</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>AnyChart JavaScript charting library</h1>
+  <p>Interactive charts, stock charts, maps and Gantt charts.</p>
+  <p class="version" id="status" hidden></p>
+</div></section>
+
+<main><div class="wrap">
+  <div class="intro">
+    <section class="card">
+      <p class="lead">AnyChart is a JavaScript charting library. Four products share one API:</p>
+      <ul class="products">
+        <li><a href="https://www.anychart.com/products/anychart/overview/"><strong>AnyChart</strong></a>: interactive charts designed to be embedded and integrated into web, desktop and mobile apps.</li>
+        <li><a href="https://www.anychart.com/products/anystock/overview/"><strong>AnyStock</strong></a>: stock charts to visualize and analyze financial or any timeline-based data.</li>
+        <li><a href="https://www.anychart.com/products/anymap/overview/"><strong>AnyMap</strong></a>: interactive map charts with drilldown and routes.</li>
+        <li><a href="https://www.anychart.com/products/anygantt/overview/"><strong>AnyGantt</strong></a>: Gantt, resource and PERT charts.</li>
+      </ul>
+      <p>This page is built from the files in this folder: the examples below load <code>js/anychart-bundle.min.js</code> (it holds all four products) and the world map from <code>geodata/</code>, with no server and no install. Use the same files in your project; <a href="./README.md">README.md</a> has the script tags. Without a license key the charts show a trial label; the README explains the key.</p>
+    </section>
+    <section class="card">
+      <h2>Where to go next</h2>
+      <ul class="links">
+        <li><a href="https://docs.anychart.com/">Documentation</a> <span>guides and samples for every chart type</span></li>
+        <li><a href="https://api.anychart.com/">API reference</a> <span>every method and setting</span></li>
+        <li><a href="https://playground.anychart.com/">Playground</a> <span>edit and run samples in the browser</span></li>
+        <li><a href="https://support.anychart.com/">Support</a> <span>questions to the AnyChart team</span></li>
+        <li><a href="https://www.anychart.com/buy/">Buy a license</a> <span>or get a <a href="https://www.anychart.com/buy/non-commercial-license/">free non-commercial license</a></span></li>
+        <li><a href="https://www.anychart.com/chartopedia/usage-type/">Chartopedia</a> <span>which chart fits your data</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="One example per product; the arrow keys switch the slides">
+    <noscript><p class="note">Scripts are blocked, so the charts are not drawn. The code of each example is below; it runs in any page that loads <code>js/anychart-bundle.min.js</code> and <code>css/anychart-ui.min.css</code>.</p></noscript>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous example">Prev</button>
+      <span class="dots" id="dots"></span>
+      <button type="button" id="next" aria-label="Next example">Next</button>
+    </div>
+    <div class="slides">
+
+      <article class="slide active" data-key="combined" aria-roledescription="slide" aria-label="AnyChart">
+        <div class="slide-head">
+          <h3><span class="chip" style="background:#2485d0"></span>AnyChart</h3>
+        </div>
+        <div class="chart" id="chart-combined"></div>
+        <details>
+          <summary><span class="show">Show code</span><span class="hide">Hide code</span></summary>
+          <p class="needs">Needs <code>js/anychart-bundle.min.js</code>, <code>css/anychart-ui.min.css</code> and a div with the id used in the code.</p>
+<pre><code id="code-combined">anychart.onDocumentReady(function () {
+  var revenue = [
+    ['Y1 Q1', 4.2], ['Y1 Q2', 4.8], ['Y1 Q3', 5.1], ['Y1 Q4', 6.3],
+    ['Y2 Q1', 5.0], ['Y2 Q2', 5.7], ['Y2 Q3', 6.0], ['Y2 Q4', 7.4]
+  ];
+  var margin = [
+    ['Y1 Q1', 14.5], ['Y1 Q2', 16.2], ['Y1 Q3', 17.0], ['Y1 Q4', 21.3],
+    ['Y2 Q1', 15.8], ['Y2 Q2', 18.4], ['Y2 Q3', 19.1], ['Y2 Q4', 23.0]
+  ];
+
+  var chart = anychart.column();
+  chart.title('Revenue and operating margin by quarter (sample data)');
+
+  var columns = chart.column(revenue);
+  columns.name('Revenue, $M');
+  columns.fill('#2485d0');
+
+  // the margin gets its own scale and an axis on the right
+  var marginScale = anychart.scales.linear();
+  marginScale.minimum(0);
+  marginScale.maximum(30);
+
+  var line = chart.line(margin);
+  line.name('Operating margin, %');
+  line.yScale(marginScale);
+  line.stroke('#323c44', 2);
+  line.markers(true);
+  line.markers().fill('#323c44');
+
+  chart.yAxis(0).title('Revenue, $M');
+  chart.yAxis(1).orientation('right').scale(marginScale).title('Margin, %');
+  chart.legend(true);
+
+  chart.container('chart-combined');
+  chart.draw();
+});</code></pre>
+        </details>
+      </article>
+
+      <article class="slide" data-key="gantt" aria-roledescription="slide" aria-label="AnyGantt">
+        <div class="slide-head">
+          <h3><span class="chip" style="background:#26a957"></span>AnyGantt</h3>
+        </div>
+        <div class="chart" id="chart-gantt"></div>
+        <details>
+          <summary><span class="show">Show code</span><span class="hide">Hide code</span></summary>
+          <p class="needs">Needs <code>js/anychart-bundle.min.js</code>, <code>css/anychart-ui.min.css</code> and a div with the id used in the code.</p>
+<pre><code id="code-gantt">anychart.onDocumentReady(function () {
+  // tasks of one project; a milestone has the same start and end date;
+  // connectTo draws a dependency to the task with that id
+  var data = [{
+    id: '1', name: 'Website relaunch', children: [
+      {id: '1.1', name: 'Research',          actualStart: '2026-03-02', actualEnd: '2026-03-13', progressValue: '100%', connectTo: '1.2'},
+      {id: '1.2', name: 'Design',            actualStart: '2026-03-16', actualEnd: '2026-04-03', progressValue: '70%',  connectTo: '1.3'},
+      {id: '1.3', name: 'Design approved',   actualStart: '2026-04-03', actualEnd: '2026-04-03', connectTo: '1.4'},
+      {id: '1.4', name: 'Front-end build',   actualStart: '2026-04-06', actualEnd: '2026-05-01', progressValue: '25%',  connectTo: '1.6'},
+      {id: '1.5', name: 'Content migration', actualStart: '2026-04-13', actualEnd: '2026-05-08', progressValue: '10%',  connectTo: '1.6'},
+      {id: '1.6', name: 'Testing',           actualStart: '2026-05-11', actualEnd: '2026-05-22', connectTo: '1.7'},
+      {id: '1.7', name: 'Launch',            actualStart: '2026-05-25', actualEnd: '2026-05-25'}
+    ]
+  }];
+
+  var chart = anychart.ganttProject();
+  chart.title('Website relaunch plan (sample data)');
+  chart.data(anychart.data.tree(data, 'as-tree'));
+  chart.dataGrid().fixedColumns(true); // the grid is as wide as its columns
+  chart.defaultRowHeight(34);
+
+  // the names are in the grid, so the bars carry no labels; milestones in the AnyGantt green
+  chart.getTimeline().tasks().labels(false);
+  chart.getTimeline().milestones().normal().fill('#26a957');
+
+  // room on each side of the project
+  chart.getTimeline().scale().minimum(Date.UTC(2026, 1, 16));
+  chart.getTimeline().scale().maximum(Date.UTC(2026, 5, 8));
+
+  chart.container('chart-gantt');
+  chart.draw();
+  chart.fitAll();
+});</code></pre>
+        </details>
+      </article>
+
+      <article class="slide" data-key="stock" aria-roledescription="slide" aria-label="AnyStock">
+        <div class="slide-head">
+          <h3><span class="chip" style="background:#ff8207"></span>AnyStock</h3>
+        </div>
+        <div class="chart" id="chart-stock"></div>
+        <details>
+          <summary><span class="show">Show code</span><span class="hide">Hide code</span></summary>
+          <p class="needs">Needs <code>js/anychart-bundle.min.js</code>, <code>css/anychart-ui.min.css</code> and a div with the id used in the code.</p>
+<pre><code id="code-stock">anychart.onDocumentReady(function () {
+  // date, open, high, low, close
+  var rows = [
+    ['2026-07-01', 118.19, 118.61, 117.37, 117.68],
+    ['2026-07-02', 117.51, 120.17, 117.49, 119.00],
+    ['2026-07-03', 119.47, 119.66, 117.11, 117.65],
+    ['2026-07-06', 118.54, 119.31, 116.72, 117.05],
+    ['2026-07-07', 116.37, 117.49, 115.23, 116.00],
+    ['2026-07-08', 114.87, 115.10, 113.56, 113.94],
+    ['2026-07-09', 114.42, 115.17, 113.86, 114.80],
+    ['2026-07-10', 114.08, 115.55, 113.33, 115.35],
+    ['2026-07-13', 116.85, 116.93, 115.36, 116.16],
+    ['2026-07-14', 116.18, 118.93, 114.45, 118.08],
+    ['2026-07-15', 118.20, 118.25, 117.15, 118.21],
+    ['2026-07-16', 118.58, 118.65, 116.04, 117.73],
+    ['2026-07-17', 118.91, 121.52, 117.95, 120.43],
+    ['2026-07-20', 120.97, 121.32, 120.63, 121.03],
+    ['2026-07-21', 122.00, 124.91, 121.39, 124.37],
+    ['2026-07-22', 124.17, 124.20, 122.31, 122.41],
+    ['2026-07-23', 123.39, 124.40, 121.18, 122.16],
+    ['2026-07-24', 121.91, 126.64, 120.75, 123.65],
+    ['2026-07-27', 123.68, 123.71, 122.56, 122.99],
+    ['2026-07-28', 122.70, 123.57, 121.52, 122.93],
+    ['2026-07-29', 123.63, 124.86, 122.72, 122.85],
+    ['2026-07-30', 123.04, 126.12, 122.46, 126.04],
+    ['2026-07-31', 127.29, 128.84, 126.89, 128.06],
+    ['2026-08-03', 128.27, 129.61, 127.68, 127.89],
+    ['2026-08-04', 128.63, 130.03, 127.60, 129.57],
+    ['2026-08-05', 129.55, 130.45, 127.89, 128.71],
+    ['2026-08-06', 128.65, 129.00, 128.44, 128.97],
+    ['2026-08-07', 129.32, 129.91, 128.66, 129.35],
+    ['2026-08-10', 129.21, 133.62, 129.15, 130.98],
+    ['2026-08-11', 131.06, 131.57, 130.91, 131.51],
+    ['2026-08-12', 131.75, 133.81, 130.06, 130.36],
+    ['2026-08-13', 130.62, 130.72, 130.13, 130.64],
+    ['2026-08-14', 130.71, 130.93, 129.27, 130.74],
+    ['2026-08-17', 130.22, 130.75, 129.11, 129.75],
+    ['2026-08-18', 129.59, 130.71, 128.71, 130.45],
+    ['2026-08-19', 130.18, 130.80, 129.74, 130.51],
+    ['2026-08-20', 130.90, 131.49, 129.34, 130.23],
+    ['2026-08-21', 131.01, 132.36, 130.86, 132.25],
+    ['2026-08-24', 131.79, 132.91, 130.70, 131.80],
+    ['2026-08-25', 131.92, 131.99, 131.05, 131.89],
+    ['2026-08-26', 132.01, 132.74, 129.52, 129.64],
+    ['2026-08-27', 130.26, 130.59, 128.68, 128.80],
+    ['2026-08-28', 129.21, 131.93, 128.99, 130.40],
+    ['2026-08-31', 130.78, 132.34, 130.46, 131.99]
+  ];
+
+  var table = anychart.data.table();
+  table.addData(rows);
+  var mapping = table.mapAs({open: 1, high: 2, low: 3, close: 4});
+
+  var chart = anychart.stock();
+  chart.title('ACME, daily prices (sample data)');
+
+  var series = chart.plot(0).candlestick(mapping);
+  series.name('ACME');
+  // a short legend line that fits a phone; the tooltip still shows open, high, low and close
+  chart.plot(0).legend().itemsFormat('{%SeriesName}: {%Close}');
+  chart.plot(0).yAxis().title('Price, $');
+
+  chart.container('chart-stock');
+  chart.draw();
+});</code></pre>
+        </details>
+      </article>
+
+      <article class="slide" data-key="map" aria-roledescription="slide" aria-label="AnyMap">
+        <div class="slide-head">
+          <h3><span class="chip" style="background:#f0402e"></span>AnyMap</h3>
+        </div>
+        <div class="chart" id="chart-map"></div>
+        <details>
+          <summary><span class="show">Show code</span><span class="hide">Hide code</span></summary>
+          <p class="needs">Needs <code>js/anychart-bundle.min.js</code>, <code>css/anychart-ui.min.css</code>, <code>geodata/custom/world/world.js</code> and a div with the id used in the code.</p>
+<pre><code id="code-map">anychart.onDocumentReady(function () {
+  // customers of an invented company, thousands; id is the ISO 3166-1 alpha-2 code
+  var data = [
+    {id: 'US', value: 412}, {id: 'CA', value: 96}, {id: 'MX', value: 58},
+    {id: 'BR', value: 131}, {id: 'AR', value: 34}, {id: 'CL', value: 18},
+    {id: 'CO', value: 22}, {id: 'GB', value: 187}, {id: 'DE', value: 204},
+    {id: 'FR', value: 152}, {id: 'ES', value: 88}, {id: 'IT', value: 79},
+    {id: 'NL', value: 61}, {id: 'SE', value: 40}, {id: 'PL', value: 37},
+    {id: 'TR', value: 29}, {id: 'ZA', value: 21}, {id: 'NG', value: 12},
+    {id: 'EG', value: 9}, {id: 'SA', value: 15}, {id: 'IN', value: 268},
+    {id: 'CN', value: 233}, {id: 'JP', value: 176}, {id: 'KR', value: 84},
+    {id: 'ID', value: 47}, {id: 'TH', value: 19}, {id: 'VN', value: 16},
+    {id: 'AU', value: 72}, {id: 'NZ', value: 11}, {id: 'KZ', value: 6}
+  ];
+
+  var map = anychart.map();
+  map.title('Customers by country, thousands (sample data)');
+  map.geoData('anychart.maps.world');
+  map.unboundRegions().fill('#e6e9ec');
+
+  var series = map.choropleth(data);
+  series.name('Customers, thousands');
+  series.stroke('#ffffff', 0.5);
+
+  // four classes of whole numbers, one colour each; name is the legend text
+  var scale = anychart.scales.ordinalColor([
+    {less: 25, name: 'under 25'}, {from: 25, to: 99, name: '25 to 99'},
+    {from: 100, to: 249, name: '100 to 249'}, {greater: 249, name: '250 and over'}
+  ]);
+  scale.colors(['#fcd9d4', '#f79a8e', '#f0402e', '#a8261a']);
+  series.colorScale(scale);
+
+  // the legend shows one item per class
+  map.legend(true);
+  map.legend().itemsSourceMode('categories');
+  map.legend().itemsLayout('horizontal-expandable'); // wraps, never pages
+
+  map.container('chart-map');
+  map.draw();
+});</code></pre>
+        </details>
+      </article>
+
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <a href="https://www.anychart.com/" aria-label="AnyChart"><img class="logo" src="data:image/png;base64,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" alt="AnyChart" width="117" height="28"></a>
+  <nav><a href="https://docs.anychart.com/">Docs</a><a href="https://api.anychart.com/">API</a><a href="https://playground.anychart.com/">Playground</a><a href="https://support.anychart.com/">Support</a><a href="https://www.anychart.com/buy/">Buy</a></nav>
+  <p class="foot-note">AnyChart, JavaScript charting library</p>
+</div></footer>
+
+<script src="./js/anychart-bundle.min.js"></script>
+<script src="./geodata/custom/world/world.js"></script>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  if (!window.anychart) {
+    status.hidden = false;
+    status.textContent = 'The library did not load: js/anychart-bundle.min.js has to be in this folder, next to index.html.';
+    return;
+  }
+
+  var slides = document.querySelectorAll('.slide');
+  var dots = document.getElementById('dots');
+  var drawn = {};
+  var current = 0;
+
+  // each slide runs the exact text of its code block, so what is shown is what runs
+  function draw(slide) {
+    var key = slide.getAttribute('data-key');
+    if (drawn[key]) return;
+    drawn[key] = true;
+    try {
+      new Function(document.getElementById('code-' + key).textContent)();
+    } catch (e) {
+      document.getElementById('chart-' + key).textContent = 'The chart did not draw: ' + e.message;
+    }
+  }
+
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    for (var j = 0; j < slides.length; j++) {
+      slides[j].classList.toggle('active', j === current);
+      dots.children[j].setAttribute('aria-current', j === current ? 'true' : 'false');
+    }
+    draw(slides[current]);
+  }
+
+  for (var k = 0; k < slides.length; k++) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', slides[k].getAttribute('aria-label'));
+    dot.onclick = (function (n) { return function () { show(n); }; })(k);
+    dots.appendChild(dot);
+  }
+  document.getElementById('prev').onclick = function () { show(current - 1); };
+  document.getElementById('next').onclick = function () { show(current + 1); };
+  document.getElementById('carousel').addEventListener('keydown', function (e) {
+    if (e.target.closest('pre')) return;
+    if (e.key === 'ArrowLeft') { show(current - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
