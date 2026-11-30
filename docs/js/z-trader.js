@@ -849,13 +849,13 @@ task[2102] = function(s2c) { //查询持仓-响应[每次订单更新都会来�
 		return true;
 	}
 	G.init = true; //初始化全面完成,打完收工
-	if (Z.trdEnv) { //只有实盘需要解锁交易
+	if (in_array(Z.trdEnv, [1])) { //只有实盘需要解锁交易
 		Z.Trd_UnlockTrade(true);
 	}
 	preloader(false); //解锁
 	[1, 3, 7, 8].forEach(function(v, k, a) { //四个买入按钮
 		$('#trd' + v).removeAttr('disabled');
-		if (Z.trdEnv) { //实盘按钮显示红色
+		if (in_array(Z.trdEnv, [1])) { //实盘按钮显示红色
 			$('#trd' + v).addClass('red');
 		}
 	});
@@ -1071,7 +1071,7 @@ $(function() {
 	if (isset($_GET['trdEnv'])) {
 		O.trdEnv = intval($_GET['trdEnv']);
 	}
-	if (!in_array(O.trdEnv, [0, 1])) {
+	if (!in_array(O.trdEnv, [-1, 0, 1])) {
 		ok = false;
 		$_GET['trdEnv'] = 0;
 	}

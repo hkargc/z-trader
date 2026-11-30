@@ -44,7 +44,7 @@ function ZHub() {
 	 */
 	this.tmode = 0;
 	/**
-	 * 交易环境:0仿真交易;1实盘交易[含天勤,simnow交易];
+	 * 交易环境:-1无需交易;0仿真交易;1实盘交易[含快期模拟,simnow交易];
 	 */
 	this.trdEnv = 0;
 	/**
@@ -161,7 +161,7 @@ function ZHub() {
 					_this.callback(m, n);
 				}
 				delete _this.cb[m.serialNo];
-				if (_this.trdEnv && in_array(m.proto, [2211, 2218])) { //实盘今日成交备份到服务器[如有]
+				if (in_array(_this.trdEnv, [1]) && in_array(m.proto, [2211, 2218])) { //实盘今日成交备份到服务器[如有]
 					_this.post(m.proto, m.s2c, n);
 				}
 			}, false);
@@ -342,7 +342,7 @@ function ZHub() {
 	this.accID = function(trdMarket) {
 		let accIDList = [];
 		let simAccType = 0; //模拟交易账号类型 0非模拟账户 1股票模拟账户（仅用于交易证券类产品，不支持交易期权）2期权模拟账户（仅用于交易期权，不支持交易股票证券类产品）3期货模拟账户
-		if (empty(_this.trdEnv)) { //模拟交易
+		if (in_array(_this.trdEnv, [0])) { //模拟交易
 			simAccType = 1; //默认股票模拟,不支持期权模拟
 			if (in_array(trdMarket, [10, 11, 12, 13])) { //期货模拟
 				simAccType = 3;
@@ -744,7 +744,7 @@ function ZHub() {
 		if (arguments.length !== 2) {
 			return false;
 		}
-		if (empty(_this.trade) || (empty(_this.trdEnv) && in_array(_this.trade, [1, 2]))) { //无需交易的标的.走的是富途官方模拟交易,不支持成交数据
+		if (empty(_this.trade) || (in_array(_this.trdEnv, [0]) && in_array(_this.trade, [1, 2]))) { //无需交易的标的.走的是富途官方模拟交易,不支持成交数据
 			return _this.callback({
 				proto: 2211,
 				s2c: {
@@ -775,7 +775,7 @@ function ZHub() {
 	 * @returns {Number|undefined|Boolean|m.serialNo}
 	 */
 	this.Trd_GetHistoryOrderFillList = function(beginTime, endTime, codeList, idList, trdMarket) {
-		if (empty(_this.trdEnv) && in_array(_this.trade, [1, 2])) { //走的是富途官方模拟交易,不支持成交数据
+		if (in_array(_this.trdEnv, [0]) && in_array(_this.trade, [1, 2])) { //走的是富途官方模拟交易,不支持成交数据
 			return _this.callback({
 				proto: 2222,
 				s2c: {
@@ -1083,10 +1083,10 @@ function ZHub() {
 			o.trdMarket = 2; //2美国市场
 			o.secMarket = 2; //2美国市场（股票、期权、期货等）
 			o.calMarket = 2; //2美国市场（含股票、ETFs、期权；不含期货）
-			o.securityFirm = o.trdEnv ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
 			o.quote = 1; //1富途的websocket服务; 美股行情需付费[未调试]
-			o.trade = o.trdEnv ? 1 : 92; //0与行情共用连接1富途的websocket服务;92自建前端仿真;[未调试]
-			o.tmode = o.trdEnv ? 0 : 2; //美股行情需付费[未调试]
+			o.trade = in_array(o.trdEnv, [1]) ? 1 : (in_array(o.trdEnv, [0]) ? 92 : 0); //0与行情共用连接1富途的websocket服务;92自建前端仿真;[未调试]
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2; //美股行情需付费[未调试]
 			return o;
 		}
 		if (preg_match(/^\d{5}$/, o.code)) { //纯5位数字为港股正股或涡轮 (證券代號編配計劃) https://www.hkex.com.hk/Global/Exchange/Sitemap?sc_lang=zh-HK
@@ -1094,10 +1094,10 @@ function ZHub() {
 			o.trdMarket = 1; //1香港市场
 			o.secMarket = 1; //1香港市场（股票、窝轮、牛熊、期权、期货等）
 			o.calMarket = 1; //1香港市场（含股票、ETFs、窝轮、牛熊、期权、非假期交易期货；不含假期交易期货）
-			o.securityFirm = o.trdEnv ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
 			o.quote = 1; //1富途的websocket服务;
-			o.trade = o.trdEnv ? 1 : (G.isLocals ? 92 : 91); //0无;1富途的websocket服务;92自建前端仿真;
-			o.tmode = o.trdEnv ? 0 : 2; //富途推送完善的逐笔和十档摆盘
+			o.trade = in_array(o.trdEnv, [1]) ? 1 : (in_array(o.trdEnv, [0]) ? (G.isLocals ? 92 : 91) : 0); //0无;1富途的websocket服务;92自建前端仿真;
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2; //富途推送完善的逐笔和十档摆盘
 			let c = intval(o.code);
 			if ((c >= 1) && (c <= 9999)) { //主板及 GEM 上市證券
 				if ((c >= 1) && (c <= 2799)) { //主板證券
@@ -1239,10 +1239,10 @@ function ZHub() {
 			}
 			o.trdMarket = 3; //3大陆市场
 			o.calMarket = 3; //3A股市场
-			o.securityFirm = o.trdEnv ? 101 : 0; //天勤支持A股交易[未调试]
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 101 : 0; //天勤支持A股交易[未调试]
 			o.quote = 1; //A股从富途获取实时行情[天勤也是支持的][未调试]
-			o.trade = o.trdEnv ? 11 : 92; //11天勤的websocket交易;92自建前端仿真;[未调试]
-			o.tmode = o.trdEnv ? 0 : 2; //天勤应该有简单的盘口及逐笔行情[未调试]
+			o.trade = in_array(o.trdEnv, [1]) ? 11 : (in_array(o.trdEnv, [0]) ? 92 : 0); //11天勤的websocket交易;92自建前端仿真;[未调试]
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2; //天勤应该有简单的盘口及逐笔行情[未调试]
 			return o;
 		}
 		let m = preg_match_all(/^([A-Z][A-Z0-9]+)((main)|(current)|(next)|(day)|(\d{4}))$/, o.code, 'PREG_SET_ORDER'); //大写字母开头后面跟...富途海外期货.具体哪个市场的还得逐个判断
@@ -1253,13 +1253,13 @@ function ZHub() {
 			o.owner_code = o.main_code; //默认到主连
 			o.origin_code = o.code; //实际合约代码要通过接口获取的
 			o.qotMarket = 1; //1香港市场
-			o.trdMarket = o.trdEnv ? 5 : 10; //5期货市场10香港期货模拟市场
+			o.trdMarket = in_array(o.trdEnv, [1]) ? 5 : 10; //5期货市场10香港期货模拟市场
 			o.secMarket = 1; //1香港市场（股票、窝轮、牛熊、期权、期货等）
 			o.calMarket = 1; //1香港市场（含股票、ETFs、窝轮、牛熊、期权、非假期交易期货；不含假期交易期货）
-			o.securityFirm = o.trdEnv ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
 			o.quote = 1; //1富途的websocket服务;
-			o.trade = o.trdEnv ? 1 : 92; //1富途的websocket服务;92自建前端仿真;
-			o.tmode = o.trdEnv ? 0 : 2; //富途推送完善的逐笔和十档摆盘
+			o.trade = in_array(o.trdEnv, [1]) ? 1 : (in_array(o.trdEnv, [0]) ? 92 : 0); //1富途的websocket服务;92自建前端仿真;
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2; //富途推送完善的逐笔和十档摆盘
 			switch (c) {
 				case 'MHI': { //小恒指
 					o.owner_code = '800000';
@@ -1272,7 +1272,7 @@ function ZHub() {
 			}
 			if (in_array(c, ['MNQ', 'MYM'])) { //默认是港期,美期要手动指定[可以放到config中]
 				o.qotMarket = 11; //11美国市场
-				o.trdMarket = o.trdEnv ? 5 : 11; //5期货市场11美国期货模拟市场
+				o.trdMarket = in_array(o.trdEnv, [1]) ? 5 : 11; //5期货市场11美国期货模拟市场
 				o.secMarket = 2; //2美国市场（股票、期权、期货等）
 				o.calMarket = 2; //2美国市场（含股票、ETFs、期权；不含期货）
 			}
@@ -1291,10 +1291,10 @@ function ZHub() {
 			o.trdMarket = 5; //5期货市场
 			o.secMarket = 101; //101大陆期货[自创]
 			o.calMarket = 1; //3大陆市场
-			o.securityFirm = o.trdEnv ? 101 : 0; //0自建模拟;101:天勤接口[自创]
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 101 : 0; //0自建模拟;101:天勤接口[自创]
 			o.quote = 11; //11天勤的websocket行情
-			o.trade = o.trdEnv ? 11 : 92; //11天勤的websocket交易;92自建前端仿真;
-			o.tmode = o.trdEnv ? 0 : 2;
+			o.trade = in_array(o.trdEnv, [1]) ? 11 : (in_array(o.trdEnv, [0]) ? 92 : 0); //11天勤的websocket交易;92自建前端仿真;
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2;
 			return o;
 		}
 		m = preg_match_all(/^((KQD\.m@){1}([A-Z]+)\.([A-Z\d]+))$/, o.code, 'PREG_SET_ORDER');
@@ -1304,14 +1304,14 @@ function ZHub() {
 			o.owner_code = o.main_code; //默认到主连
 			o.origin_code = o.code; //这里得手动更改了
 			o.qotMarket = 11; //11美国市场
-			o.trdMarket = o.trdEnv ? 5 : 11; //5期货市场11美国期货模拟市场
+			o.trdMarket = in_array(o.trdEnv, [1]) ? 5 : 11; //5期货市场11美国期货模拟市场
 			o.secMarket = 2; //2美国市场（股票、期权、期货等）
 			o.calMarket = 2; //2美国市场（含股票、ETFs、期权；不含期货）
-			o.securityFirm = o.trdEnv ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
+			o.securityFirm = in_array(o.trdEnv, [1]) ? 1 : 0; //0富途/自建模拟;1:富途证券(香港);2:moomoo证券(美国);
 			o.quote = 11; //11天勤的websocket行情
-			o.trade = o.trdEnv ? 1 : 92; //1富途的websocket服务;92自建前端仿真;
-			o.tmode = o.trdEnv ? 0 : 2;
-			if (o.trdEnv) { //行情用天勤,交易用富途,这里必须手动更改[延时行情,这里仅演示]
+			o.trade = in_array(o.trdEnv, [1]) ? 1 : (in_array(o.trdEnv, [0]) ? 92 : 0); //1富途的websocket服务;92自建前端仿真;
+			o.tmode = in_array(o.trdEnv, [1]) ? 0 : 2;
+			if (in_array(o.trdEnv, [1])) { //行情用天勤,交易用富途,这里必须手动更改[延时行情,这里仅演示]
 				switch (o.main_code) {
 					case 'KQD.m@CME.MNQ': { //微型纳指
 						o.origin_code = 'MNQ2603'; //用富途交易

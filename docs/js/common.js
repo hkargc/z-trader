@@ -71,7 +71,7 @@ $GLOBALS.O = Object.assign({
 	klType: 1, //K线类型,受限于KL2SUB
 	pmode: 0, //page mode 页面展示模式: 0无任何功能;1综合交易模式;2面板交易模式;3页面交易模式;4简易图模式;5复盘模式
 	date: mktime(0, 0, 0), //往前数第day个交易日的0点,在初始化后会重新计算此值
-	trdEnv: 0, //交易环境:0仿真交易;1实盘交易;
+	trdEnv: 0, //交易环境:-1无需交易;0仿真交易;1实盘交易[含快期模拟,simnow交易];
 	ISCLEAR: false, //今天是否恒指期货结算日
 	ISTRADE: false, //今天是否开盘
 	ISCLOSE: true //明天是否休市
@@ -491,7 +491,7 @@ function position(f) {
 			"left": (width - 250) / 2
 		});
 		$("#buttons button").css({
-			"color": O.trdEnv ? "red" : "black"
+			"color": in_array(O.trdEnv, [1]) ? "red" : "black"
 		});
 	}
 	let cticks = (($('#k-container').height() - prefs.vh) / 40); //每40px一根,主图一共可展示多少根Y轴网格线[yGrid],这个值可能带小数点
@@ -1530,7 +1530,7 @@ function buttons(f) {
 	for (let i = 0; i <= 10; i++) {
 		if (b[i]) {
 			$("#btn" + i).removeAttr("disabled");
-			if (Z.trdEnv) { //实盘按钮显示红色
+			if (in_array(Z.trdEnv, [1])) { //实盘按钮显示红色
 				$("#btn" + i).addClass("red");
 			}
 		} else {
