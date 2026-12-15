@@ -283,7 +283,7 @@ Object.assign(config.props['KQ.m@SHFE.ad'], { //铝合金主连
 });
 Object.assign(config.props['KQ.m@SHFE.ag'], { //沪银主连
 	marg: 28,
-	fees: ['0.1/10000', '0.1/10000']
+	fees: ['0.5/10000', '0.5/10000']
 });
 Object.assign(config.props['KQ.m@SHFE.al'], { //沪铝主连
 	marg: 14,
@@ -295,7 +295,7 @@ Object.assign(config.props['KQ.m@SHFE.ao'], { //氧化铝主连
 });
 Object.assign(config.props['KQ.m@SHFE.au'], { //沪金主连
 	marg: 20,
-	fees: ['10', '0']
+	fees: ['20', '0']
 });
 Object.assign(config.props['KQ.m@SHFE.br'], { //丁橡胶主连
 	marg: 17,
@@ -358,73 +358,130 @@ Object.assign(config.props['KQ.m@SHFE.zn'], { //沪锌主连
 	fees: ['3', '0']
 });
 /** 与主连有差异的标的 **/
-config.props['CFFEX.T2612'] = { //债十2612
-	marg: 4
-};
-config.props['CFFEX.TL2612'] = { //债三十2612
-	marg: 6
-};
-config.props['CZCE.AP612'] = { //苹果2612
+config.props['CZCE.AP612'] = { //
 	marg: 25
 };
-config.props['CZCE.CJ612'] = { //红枣2612
+config.props['CZCE.AP701'] = { //苹果2701
+	marg: 15
+};
+config.props['CZCE.CF701'] = { //棉花2701
+	marg: 15
+};
+config.props['CZCE.CJ612'] = { //
 	marg: 25
 };
 config.props['CZCE.CJ701'] = { //红枣2701
-	marg: 15
+	marg: 20
 };
-config.props['CZCE.CY612'] = { //棉纱2612
+config.props['CZCE.CY612'] = { //
 	marg: 30
 };
-config.props['CZCE.FG612'] = { //玻璃2612
+config.props['CZCE.CY701'] = { //棉纱2701
+	marg: 20
+};
+config.props['CZCE.FG612'] = { //
 	marg: 26
 };
-config.props['CZCE.MA612'] = { //甲醇2612
+config.props['CZCE.FG701'] = { //玻璃2701
+	marg: 16
+};
+config.props['CZCE.MA612'] = { //
 	marg: 27
 };
 config.props['CZCE.MA701'] = { //甲醇2701
+	marg: 17
+};
+config.props['CZCE.MA702'] = { //甲醇2702
+	marg: 18
+};
+config.props['CZCE.MA703'] = { //甲醇2703
+	marg: 18
+};
+config.props['CZCE.MA704'] = { //甲醇2704
+	marg: 18
+};
+config.props['CZCE.MA708'] = { //甲醇2708
+	marg: 18
+};
+config.props['CZCE.OI701'] = { //菜油2701
 	marg: 16
 };
-config.props['CZCE.PF612'] = { //短纤2612
+config.props['CZCE.PF612'] = { //
 	marg: 26
 };
-config.props['CZCE.PK612'] = { //花生仁2612
+config.props['CZCE.PF701'] = { //短纤2701
+	marg: 16
+};
+config.props['CZCE.PK612'] = { //
 	marg: 26
 };
-config.props['CZCE.PL612'] = { //丙烯2612
+config.props['CZCE.PK701'] = { //花生仁2701
+	marg: 16
+};
+config.props['CZCE.PL612'] = { //
 	marg: 27
 };
-config.props['CZCE.PR612'] = { //瓶片2612
+config.props['CZCE.PL701'] = { //丙烯2701
+	marg: 17
+};
+config.props['CZCE.PR612'] = { //
 	marg: 26
 };
-config.props['CZCE.PX612'] = { //对二甲苯2612
+config.props['CZCE.PR701'] = { //瓶片2701
+	marg: 17
+};
+config.props['CZCE.PX612'] = { //
 	marg: 27
 };
 config.props['CZCE.PX701'] = { //对二甲苯2701
-	marg: 17
+	marg: 22
 };
-config.props['CZCE.SA612'] = { //纯碱2612
+config.props['CZCE.RM701'] = { //菜粕2701
+	marg: 16
+};
+config.props['CZCE.RS701'] = { //菜籽2701
+	marg: 27
+};
+config.props['CZCE.SA612'] = { //
 	marg: 26
 };
-config.props['CZCE.SF612'] = { //硅铁2612
+config.props['CZCE.SA701'] = { //纯碱2701
+	marg: 16
+};
+config.props['CZCE.SF612'] = { //
 	marg: 26
 };
-config.props['CZCE.SH612'] = { //烧碱2612
+config.props['CZCE.SF701'] = { //硅铁2701
+	marg: 16
+};
+config.props['CZCE.SH612'] = { //
 	marg: 26
 };
-config.props['CZCE.SM612'] = { //锰硅2612
+config.props['CZCE.SH701'] = { //烧碱2701
+	marg: 16
+};
+config.props['CZCE.SM612'] = { //
 	marg: 26
 };
-config.props['CZCE.TA612'] = { //PTA2612
+config.props['CZCE.SM701'] = { //锰硅2701
+	marg: 16
+};
+config.props['CZCE.SR701'] = { //白糖2701
+	marg: 16
+};
+config.props['CZCE.TA612'] = { //
 	marg: 27
 };
 config.props['CZCE.TA701'] = { //PTA2701
-	marg: 16
+	marg: 17
 };
-config.props['CZCE.UR612'] = { //尿素2612
+config.props['CZCE.UR612'] = { //
 	marg: 25
 };
-config.props['DCE.b2612'] = { //豆二2612
+config.props['CZCE.UR701'] = { //尿素2701
+	marg: 15
+};
+config.props['DCE.b2612'] = { //
 	marg: 26
 };
 config.props['DCE.bz2612'] = { //纯苯2612
@@ -439,22 +496,22 @@ config.props['DCE.eb2701'] = { //苯乙烯2701
 config.props['DCE.eg2612'] = { //甘醇2612
 	marg: 27
 };
-config.props['DCE.fb2612'] = { //纤板2612
+config.props['DCE.fb2612'] = { //
 	marg: 35
 };
-config.props['DCE.i2612'] = { //铁矿2612
+config.props['DCE.i2612'] = { //
 	marg: 26
 };
-config.props['DCE.j2612'] = { //焦炭2612
+config.props['DCE.j2612'] = { //
 	marg: 25
 };
 config.props['DCE.jd2612'] = { //鸡蛋2612
 	marg: 26
 };
-config.props['DCE.jm2612'] = { //焦煤2612
+config.props['DCE.jm2612'] = { //
 	marg: 25
 };
-config.props['DCE.l2612'] = { //聚乙烯2612
+config.props['DCE.l2612'] = { //
 	marg: 26
 };
 config.props['DCE.lh2707'] = { //生猪2707
@@ -466,10 +523,10 @@ config.props['DCE.lh2709'] = { //生猪2709
 config.props['DCE.lh2711'] = { //生猪2711
 	marg: 14
 };
-config.props['DCE.m2612'] = { //豆粕2612
+config.props['DCE.m2612'] = { //
 	marg: 26
 };
-config.props['DCE.p2612'] = { //棕榈2612
+config.props['DCE.p2612'] = { //
 	marg: 25
 };
 config.props['DCE.pg2612'] = { //LPG2612
@@ -481,16 +538,16 @@ config.props['DCE.pg2701'] = { //LPG2701
 config.props['DCE.pg2702'] = { //LPG2702
 	marg: 18
 };
-config.props['DCE.pp2612'] = { //PP2612
+config.props['DCE.pp2612'] = { //
 	marg: 26
 };
-config.props['DCE.rr2612'] = { //粳米2612
+config.props['DCE.rr2612'] = { //
 	marg: 25
 };
-config.props['DCE.v2612'] = { //PVC2612
+config.props['DCE.v2612'] = { //
 	marg: 26
 };
-config.props['DCE.y2612'] = { //豆油2612
+config.props['DCE.y2612'] = { //
 	marg: 26
 };
 config.props['GFEX.lc2612'] = { //碳酸锂2612
@@ -509,7 +566,7 @@ config.props['GFEX.si2612'] = { //工业硅2612
 	marg: 27
 };
 config.props['INE.bc2612'] = { //国际铜2612
-	marg: 20
+	marg: 25
 };
 config.props['INE.bc2701'] = { //国际铜2701
 	marg: 16
@@ -517,29 +574,20 @@ config.props['INE.bc2701'] = { //国际铜2701
 config.props['INE.bc2702'] = { //国际铜2702
 	marg: 16
 };
-config.props['INE.ec2611'] = { //欧线集运2611
-	marg: 39
-};
 config.props['INE.ec2612'] = { //欧线集运2612
 	marg: 31
 };
 config.props['INE.ec2703'] = { //欧线集运2703
 	marg: 31
 };
-config.props['INE.lu2612'] = { //低硫燃料油2612
-	marg: 26
-};
 config.props['INE.lu2701'] = { //低硫燃料油2701
 	marg: 26
 };
 config.props['INE.nr2612'] = { //20号胶2612
-	marg: 20
+	marg: 25
 };
 config.props['INE.nr2701'] = { //20号胶2701
 	marg: 15
-};
-config.props['INE.sc2612'] = { //原油2612
-	marg: 26
 };
 config.props['INE.sc2701'] = { //原油2701
 	marg: 26
@@ -553,7 +601,7 @@ config.props['KQ.m@GFEX.li'] = { //氢氧化锂主连
 	fees: ['1/10000', '0']
 };
 config.props['SHFE.ad2612'] = { //铝合金2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.ad2701'] = { //铝合金2701
 	marg: 16
@@ -561,36 +609,41 @@ config.props['SHFE.ad2701'] = { //铝合金2701
 config.props['SHFE.ad2702'] = { //铝合金2702
 	marg: 16
 };
-config.props['SHFE.ag2612'] = { //沪银2612
-	fees: ['0.5/10000', '0.5/10000']
+config.props['SHFE.ag2703'] = { //沪银2703
+	fees: ['0.1/10000', '0.1/10000']
 };
-config.props['SHFE.ag2701'] = { //沪银2701
-	fees: ['0.5/10000', '0.5/10000']
+config.props['SHFE.ag2704'] = { //沪银2704
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2705'] = { //沪银2705
-	marg: 26
+	marg: 26,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2706'] = { //沪银2706
-	marg: 26,
-	fees: ['0.5/10000', '0.5/10000']
+	marg: 26
 };
 config.props['SHFE.ag2707'] = { //沪银2707
-	marg: 23
+	marg: 23,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2708'] = { //沪银2708
-	marg: 23
+	marg: 23,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2709'] = { //沪银2709
-	marg: 23
+	marg: 23,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2710'] = { //沪银2710
-	marg: 23
+	marg: 23,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.ag2711'] = { //沪银2711
-	marg: 23
+	marg: 23,
+	fees: ['0.1/10000', '0.1/10000']
 };
 config.props['SHFE.al2612'] = { //沪铝2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.al2701'] = { //沪铝2701
 	marg: 16
@@ -599,7 +652,7 @@ config.props['SHFE.al2702'] = { //沪铝2702
 	marg: 16
 };
 config.props['SHFE.ao2612'] = { //氧化铝2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.ao2701'] = { //氧化铝2701
 	marg: 16
@@ -608,28 +661,28 @@ config.props['SHFE.ao2702'] = { //氧化铝2702
 	marg: 16
 };
 config.props['SHFE.au2612'] = { //沪金2612
-	fees: ['20', '0']
+	marg: 24
 };
-config.props['SHFE.au2701'] = { //沪金2701
-	fees: ['20', '0']
+config.props['SHFE.au2704'] = { //沪金2704
+	fees: ['10', '0']
 };
-config.props['SHFE.au2706'] = { //沪金2706
-	fees: ['20', '0']
+config.props['SHFE.au2708'] = { //沪金2708
+	fees: ['10', '0']
 };
-config.props['SHFE.au2712'] = { //沪金2712
-	fees: ['20', '0']
+config.props['SHFE.au2710'] = { //沪金2710
+	fees: ['10', '0']
 };
 config.props['SHFE.br2612'] = { //丁橡胶2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.bu2612'] = { //沥青2612
-	marg: 22
+	marg: 26
 };
 config.props['SHFE.bu2701'] = { //沥青2701
 	marg: 22
 };
 config.props['SHFE.cu2612'] = { //沪铜2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.cu2701'] = { //沪铜2701
 	marg: 16
@@ -637,14 +690,8 @@ config.props['SHFE.cu2701'] = { //沪铜2701
 config.props['SHFE.cu2702'] = { //沪铜2702
 	marg: 16
 };
-config.props['SHFE.fu2612'] = { //燃油2612
-	marg: 26
-};
 config.props['SHFE.fu2701'] = { //燃油2701
 	marg: 26
-};
-config.props['SHFE.fu2702'] = { //燃油2702
-	fees: ['0.1/10000', '0']
 };
 config.props['SHFE.fu2703'] = { //燃油2703
 	fees: ['0.1/10000', '0']
@@ -667,14 +714,14 @@ config.props['SHFE.fu2710'] = { //燃油2710
 config.props['SHFE.fu2711'] = { //燃油2711
 	fees: ['0.1/10000', '0']
 };
+config.props['SHFE.fu2712'] = { //燃油2712
+	fees: ['0.1/10000', '0']
+};
 config.props['SHFE.hc2612'] = { //热卷2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.hc2701'] = { //热卷2701
 	marg: 16
-};
-config.props['SHFE.hc2702'] = { //热卷2702
-	fees: ['0.2/10000', '0.2/10000']
 };
 config.props['SHFE.hc2703'] = { //热卷2703
 	fees: ['0.2/10000', '0.2/10000']
@@ -698,7 +745,7 @@ config.props['SHFE.hc2711'] = { //热卷2711
 	fees: ['0.2/10000', '0.2/10000']
 };
 config.props['SHFE.ni2612'] = { //沪镍2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.ni2701'] = { //沪镍2701
 	marg: 17
@@ -710,13 +757,13 @@ config.props['SHFE.ni2703'] = { //沪镍2703
 	marg: 17
 };
 config.props['SHFE.op2612'] = { //胶版纸2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.op2701'] = { //胶版纸2701
 	marg: 16
 };
 config.props['SHFE.pb2612'] = { //沪铅2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.pb2701'] = { //沪铅2701
 	marg: 16
@@ -725,13 +772,10 @@ config.props['SHFE.pb2702'] = { //沪铅2702
 	marg: 16
 };
 config.props['SHFE.rb2612'] = { //螺纹2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.rb2701'] = { //螺纹2701
 	marg: 16
-};
-config.props['SHFE.rb2702'] = { //螺纹2702
-	fees: ['0.2/10000', '0.2/10000']
 };
 config.props['SHFE.rb2703'] = { //螺纹2703
 	fees: ['0.2/10000', '0.2/10000']
@@ -758,7 +802,7 @@ config.props['SHFE.ru2701'] = { //橡胶2701
 	marg: 15
 };
 config.props['SHFE.sn2612'] = { //沪锡2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.sn2701'] = { //沪锡2701
 	marg: 19
@@ -770,22 +814,22 @@ config.props['SHFE.sn2703'] = { //沪锡2703
 	marg: 19
 };
 config.props['SHFE.sp2612'] = { //纸浆2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.sp2701'] = { //纸浆2701
 	marg: 16
 };
 config.props['SHFE.ss2612'] = { //不锈钢2612
-	marg: 21
+	marg: 26
 };
 config.props['SHFE.ss2701'] = { //不锈钢2701
 	marg: 16
 };
 config.props['SHFE.wr2612'] = { //线材2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.zn2612'] = { //沪锌2612
-	marg: 20
+	marg: 25
 };
 config.props['SHFE.zn2701'] = { //沪锌2701
 	marg: 16
