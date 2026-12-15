@@ -1159,6 +1159,11 @@ $(function() {
 						reload: in_array(c['retType'], [-1])
 					});
 				}
+				if(c['retType'] == -10086){ //futu重新鉴权
+					return window.open('/z-futu-auth.html?' + http_build_query({
+						'location': window.top.location.href
+					}), '_top');
+				}
 				if (c['retType'] < 0) {
 					function_exists('buttons') && buttons(G.init);
 					return alert('[响应异常]结果:' + c['proto'] + ';代码:' + intval(c['errCode']) + ';协议:' + c['proto'] + ";\n内容:" + (c['retMsg'] ? c['retMsg'] : ''), {
