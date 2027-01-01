@@ -1,0 +1,301 @@
+
+<!DOCTYPE HTML>
+<html lang="zh">
+	<head>
+		<meta charset="utf-8">
+		<meta name="robots" content="noindex">
+		<meta name="referrer" content="no-referrer">
+		<title>富途 Web API 授权专页</title>
+		<script>
+			if (top !== self) {
+				top.location.href = self.location.href;
+			}
+		</script>
+		<script src="./js/HackTimer.silent.min.js"></script>
+		<script src="./js/jquery-4.0.0.min.js"></script>
+		<script src="./js/jquery-ui/jquery-ui.min.js"></script>
+		<link rel="stylesheet" type="text/css" href="./js/jquery-ui/jquery-ui.min.css">
+		<script src="./js/twig.min.js"></script>
+		<script src="./js/long.min.js"></script>
+		<script src="./js/dexie.min.js"></script>
+		<script src="./js/paipan.min.js"></script>
+		<script src="./js/locutus.min.js"></script>
+		<script>window.O = {};</script>
+		<script>
+			document.write('\x3Cscript src="./js/config.js?_=' + Math.random() + '">\x3C/script>');
+			document.write('\x3Cscript src="./js/common.js?_=' + Math.random() + '">\x3C/script>');
+			document.write('\x3Cscript src="./js/z.hub.js?_=' + Math.random() + '">\x3C/script>');
+			document.write('\x3Cscript src="./js/z-trader.js?_=' + Math.random() + '">\x3C/script>');
+		</script>
+		<link rel="stylesheet" type="text/css" href="./styles/z-trader.css">
+		<link rel="icon" href="./favicon.ico" type="image/x-icon">
+	</head>
+<body>
+<script>
+window.kvs = {}; //Dexie-key-value-storage
+window.Q = {
+	redirect_uri: 'http://127.0.0.1:10086/z-futu-auth.html',
+	mdurl: 'wss://webapi-quote.futunn.com/ws', //行情服务器
+	tdurl: 'wss://webapi-trade.futunn.com/ws', //交易服务器
+	access_token: '',
+	refresh_token: '',
+	access_key: implode('-', ['futu_access_token']),
+	refresh_key: implode('-', ['futu_refresh_token']),
+	authorize_key: implode('-', ['futu_authorize']),
+	location_key: implode('-', ['futu_location'])
+};
+
+function generateCodeVerifier(byteLength = 64) {
+	const safeLen = Math.min(96, Math.max(32, byteLength));
+	const bytes = new Uint8Array(safeLen);
+	crypto.getRandomValues(bytes);
+	let binary = '';
+	for (let i = 0; i < bytes.length; i++) {
+		binary += String.fromCharCode(bytes[i]);
+	}
+	return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function get_headers() {
+	return {
+		"Accept": "application/json"
+	};
+}
+
+function futu_register() {
+	window.db.table("z-kvs").put({
+		type: 31,
+		key: Q.location_key,
+		value: kvs[Q.location_key] || '/z-trader.html?code=MHImain',
+		expire: time() + 24 * 60 * 60
+	}).then(function() {
+		window.fetch('http://127.0.0.1:10086/', {
+			method: "POST",
+			headers: {
+				'Accept': 'application/json'
+			},
+			body: json_encode({
+				"method": "POST",
+				"json": true,
+				"uri": "https://webapi.futunn.com/oauth2/register",
+				"headers": get_headers(),
+				"data": {
+					"redirect_uris": [Q.redirect_uri],
+					"token_endpoint_auth_method": "none",
+					"grant_types": ["authorization_code", "refresh_token"],
+					"response_types": ["code"],
+					"client_name": "My Futunn OpenAPI"
+				}
+			})
+		}).then(function(response) {
+			if (response.ok) {
+				return response.json();
+			}
+		}).then(function(m) {
+			futu_confirm(m);
+		}).catch(function(e) {
+			console.log(e)
+		}).finally(function() {
+
+		});
+
+	});
+
+}
+
+function futu_confirm(m) {
+	if (empty(m)) {
+		return false;
+	}
+	if (empty(m.client_id)) {
+		return false;
+	}
+	let state = generateCodeVerifier(32);
+	let code_verifier = generateCodeVerifier(64);
+
+	window.db.table("z-kvs").put({
+		type: 31,
+		key: Q.authorize_key,
+		value: {
+			state: state,
+			code_verifier: code_verifier,
+			client_id: m.client_id,
+			redirect_uri: Q.redirect_uri
+		},
+		expire: time() + 24 * 60 * 60
+	}).then(function() {
+		crypto.subtle.digest('SHA-256', new TextEncoder().encode(code_verifier)).then(function(digest) {
+			const bytes = new Uint8Array(digest);
+			let binary = '';
+			for (let i = 0; i < bytes.length; i++) {
+				binary += String.fromCharCode(bytes[i]);
+			}
+			const code_challenge = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+			const url = 'https://webapi.futunn.com/oauth2/authorize/confirm?' + http_build_query({
+				client_id: m.client_id,
+				code_challenge: code_challenge,
+				code_challenge_method: 'S256',
+				redirect_uri: Q.redirect_uri,
+				response_type: 'code',
+				state: state
+			});
+			window.open(url, '_top');
+		});
+	});
+}
+
+function futu_token() {
+	if (empty(kvs[Q.authorize_key])) {
+		return false;
+	}
+	if (empty(kvs[Q.authorize_key]['state'])) {
+		return false;
+	}
+	if (empty(kvs[Q.authorize_key]['client_id'])) {
+		return false;
+	}
+	if (empty(kvs[Q.authorize_key]['code_verifier'])) {
+		return false;
+	}
+	if (empty(kvs[Q.location_key])) { //以上均为Dexie数据库的损坏
+		return false;
+	}
+	if ($_GET['state'] !== kvs[Q.authorize_key]['state']) {
+		return false;
+	}
+
+	window.fetch('http://127.0.0.1:10086/', {
+		method: "POST",
+		headers: {
+			'Accept': 'application/json'
+		},
+		body: json_encode({
+			"method": "POST",
+			"json": false,
+			"uri": "https://webapi.futunn.com/oauth2/token",
+			"headers": get_headers(),
+			"data": {
+				"grant_type": "authorization_code",
+				"code": $_GET['code'],
+				"redirect_uri": Q.redirect_uri,
+				"client_id": kvs[Q.authorize_key]['client_id'],
+				"code_verifier": kvs[Q.authorize_key]['code_verifier']
+			}
+		})
+	}).then(function(response) {
+		if (response.ok) {
+			return response.json();
+		}
+	}).then(function(m) {
+		//console.log(m);
+		//m.access_token
+		//m.refresh_token
+		//m.scope
+		//m.expires_in
+		window.db.table("z-kvs").bulkPut([{
+			type: 31,
+			key: Q.access_key,
+			value: m.access_token,
+			expire: time() + m.expires_in
+		}, {
+			type: 31,
+			key: Q.refresh_key,
+			value: m.refresh_token,
+			expire: time() + 7 * 24 * 60 * 60
+		}]).then(function() {
+			window.open(kvs[Q.location_key], '_top');
+		});
+	}).catch(function(e) {
+
+	}).finally(function() {
+
+	});
+}
+
+function futu_refresh_token() {
+	if (empty(kvs[Q.refresh_key])) {
+		return false;
+	}
+	if (empty(kvs[Q.authorize_key])) {
+		return false;
+	}
+	if (empty(kvs[Q.authorize_key]['client_id'])) {
+		return false;
+	}
+	window.fetch('http://127.0.0.1:10086/', {
+		method: "POST",
+		headers: {
+			'Accept': 'application/json'
+		},
+		body: json_encode({
+			"method": "POST",
+			"json": false,
+			"uri": "https://webapi.futunn.com/oauth2/token",
+			"headers": get_headers(),
+			"data": {
+				"grant_type": "refresh_token",
+				"refresh_token": kvs[Q.refresh_key],
+				"client_id": kvs[Q.authorize_key]['client_id']
+			}
+		})
+	}).then(function(response) {
+		if (response.ok) {
+			return response.json();
+		}
+	}).then(function(m) {
+		//console.log(m);
+		window.db.table("z-kvs").put({
+			type: 31,
+			key: Q.access_key,
+			value: m.access_token,
+			expire: time() + m.expires_in
+		}).then(function() {
+			window.top.location.reload();
+		});
+	}).catch(function(e) {
+		console.log(e)
+	}).finally(function() {
+
+	});
+}
+$(function() {
+	window.initdb().open().then(function() {
+		return window.db.table("z-kvs").where("expire").between(1, time()).delete().then(function(n) {
+			return window.db.table("z-kvs").each(function(a) {
+				if (a.type == 31) {
+					window.kvs[a.key] = a.value;
+				}
+			});
+		}).then(function() {
+			if($_GET['location'] && str_starts_with($_GET['location'], 'http://127.0.0.1:10086/')){
+				return window.db.table("z-kvs").put({
+					type: 31,
+					key: Q.location_key,
+					value: trim($_GET['location']),
+					expire: time() + 1 * 60 * 60
+				}).then(function() {
+					window.open('/z-futu-auth.html', '_top');
+				});
+			}
+			if (kvs[Q.access_key]) { //登录成功
+				window.open(kvs[Q.location_key] || '/z-trader.html?code=MHImain', '_top');
+				return true;
+			}
+			if (kvs[Q.refresh_key]) {
+				return futu_refresh_token();
+			}
+			if ($_GET['code'] && $_GET['state']) { //回调
+				return futu_token();
+			}
+			if (empty(kvs[Q.access_key])) {
+				return futu_register();
+			}
+		});
+	}).catch(function(e) {
+		console.log(e.stack || e);
+	});
+});
+</script>
+</body>
+</html>

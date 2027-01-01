@@ -1,0 +1,656 @@
+{
+  "schema": "anychart-manifest/v1",
+  "version": "9.1.0",
+  "generated": "2026-12-15T14:39:00.000Z",
+  "build": {
+    "fingerprint": "7e6bc1eebcd0",
+    "number": 3194
+  },
+  "modules": {
+    "base": {
+      "url": "js/anychart-base.min.js",
+      "sri": "sha384-VPUimeZY/0EkhZdEL8TuZ44tqcaPu3MIJodnrcwWfJFTjKqg0Rd01B88cQAcqhdW",
+      "size": 1224225,
+      "parts": [
+        "core",
+        "theme-core",
+        "pie",
+        "theme-pie",
+        "cartesian",
+        "theme-cartesian",
+        "scatter",
+        "theme-scatter"
+      ]
+    },
+    "core": {
+      "url": "js/anychart-core.min.js",
+      "sri": "sha384-EY+kEYwWZ3NY+qI77f5mJ1c1ndFVLAa+K7nTejxLc+/gv+xfxAqHSyr06oUBmMKb",
+      "size": 1155198,
+      "parts": [
+        "core",
+        "theme-core"
+      ]
+    },
+    "boost-canvas": {
+      "url": "js/anychart-boost-canvas.min.js",
+      "sri": "sha384-PMGGGXPeNVFWqRDfRGZhxFgKEIFGkk4fcaLZJzDsakP7yBDUCOUdHwWCI26IPjT1",
+      "size": 93723,
+      "parts": [
+        "boost-canvas"
+      ]
+    },
+    "boost-webgl": {
+      "url": "js/anychart-boost-webgl.min.js",
+      "sri": "sha384-ev59CMn8CHH3BV18sPMezIUtePsimHitrpxOcP9WmMw8S/qv5wZ6sF30ZDWQd+D0",
+      "size": 59635,
+      "parts": [
+        "boost-webgl"
+      ]
+    },
+    "theme-coffee": {
+      "url": "js/anychart-theme-coffee.min.js",
+      "sri": "sha384-x4NMn8O0rD44bzlcByQ7QNBvoZdY8Fyxtb+RqD52xVVgKj6gjYKmT9kAMB4cVc3m",
+      "size": 6979,
+      "parts": [
+        "theme-coffee"
+      ]
+    },
+    "theme-wines": {
+      "url": "js/anychart-theme-wines.min.js",
+      "sri": "sha384-BcXPLsHHZ4iaCg0RiqjcQXqPM9J3gkAByTvWXjQURU9WNP8/xSMMAlUcls3RsJdD",
+      "size": 5416,
+      "parts": [
+        "theme-wines"
+      ]
+    },
+    "theme-sea": {
+      "url": "js/anychart-theme-sea.min.js",
+      "sri": "sha384-qb5wmLWOi/q5By4KSpJvdBqTvyO3W56PCkYpZt7oaxDZuhqjbRKTrULhh0a8l3fc",
+      "size": 5880,
+      "parts": [
+        "theme-sea"
+      ]
+    },
+    "theme-pastel": {
+      "url": "js/anychart-theme-pastel.min.js",
+      "sri": "sha384-GV0xuErA2m8M/3yKsFeoV82kGhVuP3mCXVfPHgvRDMJ7h8IsFtCWw7A0NmaSAEVl",
+      "size": 5390,
+      "parts": [
+        "theme-pastel"
+      ]
+    },
+    "theme-morning": {
+      "url": "js/anychart-theme-morning.min.js",
+      "sri": "sha384-W26kRTk0miy2FBNKAELMuXCPZX1P8ToHWaENJ5gZvos5pD1cfbB+H1N87O0yx/os",
+      "size": 5753,
+      "parts": [
+        "theme-morning"
+      ]
+    },
+    "theme-monochrome": {
+      "url": "js/anychart-theme-monochrome.min.js",
+      "sri": "sha384-hzm8e6oC9AZMEzFrdMxxaXTq857xC09SFtIYRO0D2N6FYghpCiITloTQIyUtc1qX",
+      "size": 5456,
+      "parts": [
+        "theme-monochrome"
+      ]
+    },
+    "theme-light-turquoise": {
+      "url": "js/anychart-theme-light-turquoise.min.js",
+      "sri": "sha384-iT93B9cmvrh+G84o3rVQiAeruO24x0ZGeXZMMpUcssvEHr7UyiYxPY+g68J2JoEy",
+      "size": 6048,
+      "parts": [
+        "theme-light-turquoise"
+      ]
+    },
+    "theme-light-provence": {
+      "url": "js/anychart-theme-light-provence.min.js",
+      "sri": "sha384-pmby8JgGVEGmIeL4aG5V3b+IHguWjBkVMNNPpILPpZuQ0qpEcSvgKW/Ke93zBrrc",
+      "size": 5374,
+      "parts": [
+        "theme-light-provence"
+      ]
+    },
+    "theme-light-glamour": {
+      "url": "js/anychart-theme-light-glamour.min.js",
+      "sri": "sha384-pkKEgo/Hq/vboZoRSq1HReyxmHQVlSkHpFUscm3bIWbnmpscFIe2stlXsS0I++No",
+      "size": 5375,
+      "parts": [
+        "theme-light-glamour"
+      ]
+    },
+    "theme-light-earth": {
+      "url": "js/anychart-theme-light-earth.min.js",
+      "sri": "sha384-QaEUaLFQsD8VwBfkAjIuXIwJzK48zi5Pj3FbIGdGErw94UgBSNYoTe0qpNX5UZvs",
+      "size": 5703,
+      "parts": [
+        "theme-light-earth"
+      ]
+    },
+    "theme-light-blue": {
+      "url": "js/anychart-theme-light-blue.min.js",
+      "sri": "sha384-JOVgNVXoJy0Xy0yHdXZnrorhGvpSYKcsnODIj76bEqppAN3S+gEH+UQgZh3B4zUF",
+      "size": 5703,
+      "parts": [
+        "theme-light-blue"
+      ]
+    },
+    "theme-dark-turquoise": {
+      "url": "js/anychart-theme-dark-turquoise.min.js",
+      "sri": "sha384-0a7KEVDkt89PfsLhFVFDsRWZL0kvDWVyNdTv4aTMbEA16BiuJb0jZGGmCqyyGQHv",
+      "size": 6946,
+      "parts": [
+        "theme-dark-turquoise"
+      ]
+    },
+    "theme-dark-provence": {
+      "url": "js/anychart-theme-dark-provence.min.js",
+      "sri": "sha384-r+uPhb0/G6vY4IHYad2PAxTGKPfZiDgKWlt2hi3n94AmgpcMHvYvLCokK69IWABy",
+      "size": 6614,
+      "parts": [
+        "theme-dark-provence"
+      ]
+    },
+    "theme-dark-glamour": {
+      "url": "js/anychart-theme-dark-glamour.min.js",
+      "sri": "sha384-QXX0EpzKHSCxOT8HafFCk3TyTHGHRkCCR1fMOs47tP/XZ9UNdRyBL6WUYo0OfMyE",
+      "size": 6700,
+      "parts": [
+        "theme-dark-glamour"
+      ]
+    },
+    "theme-dark-earth": {
+      "url": "js/anychart-theme-dark-earth.min.js",
+      "sri": "sha384-wpK1H+sRc6f6ysXm93YtXEzjxssqpvfNzOkAgqGmqEHuypIJuI6qe0MVn7KJLozg",
+      "size": 6575,
+      "parts": [
+        "theme-dark-earth"
+      ]
+    },
+    "theme-dark-blue": {
+      "url": "js/anychart-theme-dark-blue.min.js",
+      "sri": "sha384-Hb0Ha2MCl2Zzav68Eek29D3CP5W0kLW+9WYCjEMx0g6UQxCODTZrBhbHR6XzKhai",
+      "size": 6746,
+      "parts": [
+        "theme-dark-blue"
+      ]
+    },
+    "theme-contrast": {
+      "url": "js/anychart-theme-contrast.min.js",
+      "sri": "sha384-zzf2Y22ApjI9XFMoOr+TAt+49TQd7YsWUB6K7PGfkS3OSsL4caacBLrC8wbBLj1s",
+      "size": 9571,
+      "parts": [
+        "theme-contrast"
+      ]
+    },
+    "default-theme": {
+      "url": "js/anychart-default-theme.min.js",
+      "sri": "sha384-DByG0MbNfHvcRUJ2oEhDzCbUh9SVbor2CpxRJ2irgENZgZJ4PoCfNxVptIIui/bP",
+      "size": 90328,
+      "parts": [
+        "theme-core",
+        "theme-annotations",
+        "theme-bullet",
+        "theme-calendar",
+        "theme-cartesian",
+        "theme-cartesian-3d",
+        "theme-circular-gauge",
+        "theme-circle-packing",
+        "theme-gantt",
+        "theme-heatmap",
+        "theme-linear-gauge",
+        "theme-map",
+        "theme-mekko",
+        "theme-pareto",
+        "theme-pert",
+        "theme-pie",
+        "theme-polar",
+        "theme-pyramid-funnel",
+        "theme-radar",
+        "theme-resource",
+        "theme-scatter",
+        "theme-sparkline",
+        "theme-stock",
+        "theme-surface",
+        "theme-tag-cloud",
+        "theme-timeline",
+        "theme-treemap",
+        "theme-venn",
+        "theme-stream",
+        "theme-waterfall",
+        "theme-arc",
+        "theme-dependency-wheel",
+        "theme-data-sheet",
+        "theme-waffle"
+      ]
+    },
+    "annotations": {
+      "url": "js/anychart-annotations.min.js",
+      "sri": "sha384-ben6nmAj1IFvCPU7ZrnqyrlhlfSYqGfOEMB3No1LSERYVNuus2T6u7EMIqkQnTJ5",
+      "size": 73658,
+      "parts": [
+        "annotations",
+        "theme-annotations"
+      ]
+    },
+    "data-adapter": {
+      "url": "js/anychart-data-adapter.min.js",
+      "sri": "sha384-w0Nhr3EW4YXUk5tLL71Ifai5+QsPlK0q86rctwTzQlc1FNp5KZqVYs7hUosl8JkR",
+      "size": 54687,
+      "parts": [
+        "exports",
+        "data-adapter"
+      ]
+    },
+    "exports": {
+      "url": "js/anychart-exports.min.js",
+      "sri": "sha384-+9VFvkSQWUTbZg/iJ8H4nycJPIpUfNLcchhIpMQECrYaOL8EEL1I853MayrYgAqd",
+      "size": 51629,
+      "parts": [
+        "exports"
+      ]
+    },
+    "table": {
+      "url": "js/anychart-table.min.js",
+      "sri": "sha384-pBiPPYuB66vS9457RFysd6Ns6CH0t9aMDSSk41ZYTvpLGj+wBLF7hcoQ5pNDbieS",
+      "size": 35824,
+      "parts": [
+        "table"
+      ]
+    },
+    "ui": {
+      "url": "js/anychart-ui.min.js",
+      "sri": "sha384-DZHxdPxmskESjiyecTZX/fL/1kIaeo29snNIu9gwULv5tiOTBxvj+Fwu5EXtHUWC",
+      "size": 66154,
+      "parts": [
+        "ui"
+      ]
+    },
+    "ui-binding": {
+      "url": "js/anychart-ui-binding.min.js",
+      "sri": "sha384-18WJKdLFCHYVY1iYlxe+QKis2oexMEG9MtWOV4JJrDkFycrvMJD57ktFO4g1KIa5",
+      "size": 4520,
+      "parts": [
+        "binding"
+      ]
+    },
+    "vml": {
+      "url": "js/anychart-vml.min.js",
+      "sri": "sha384-xeSTVjxCXqiCsHYfdU3TuofurkVa499bKpdTj/PJVEWxhZDi9bf6fYShabKOTxZL",
+      "size": 26329,
+      "parts": [
+        "vml"
+      ],
+      "deprecated": true
+    },
+    "bullet": {
+      "url": "js/anychart-bullet.min.js",
+      "sri": "sha384-Ag9x80AGWNDtoIHzyUE+OHA9qC1YAhfMWTMe9td6TVnPyMEztD1I6tWUaiNn3ouT",
+      "size": 13599,
+      "parts": [
+        "bullet",
+        "theme-bullet"
+      ]
+    },
+    "calendar": {
+      "url": "js/anychart-calendar.min.js",
+      "sri": "sha384-TiMZPD7Qc8IS+M4M/AlAMbfn2TLmdyT1K5sBFak9jCRhyO18Lgqew9CEJHv8NO2F",
+      "size": 39511,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "calendar-part",
+        "theme-calendar"
+      ]
+    },
+    "cartesian-3d": {
+      "url": "js/anychart-cartesian-3d.min.js",
+      "sri": "sha384-CtDPaaQ2A6528LBupO4egPimLDn+5Ipi9QlpK1BOlCWNiABiwKJflgcGlx/MxX57",
+      "size": 23477,
+      "parts": [
+        "cartesian-3d",
+        "theme-cartesian-3d"
+      ]
+    },
+    "circular-gauge": {
+      "url": "js/anychart-circular-gauge.min.js",
+      "sri": "sha384-VnoKIIMxCunB2hFCPDH/213fU6FngrvnjDZvskQtLmyE9KGoKsaLlJB70wIIaolm",
+      "size": 54275,
+      "parts": [
+        "circular-gauge",
+        "theme-circular-gauge"
+      ]
+    },
+    "linear-gauge": {
+      "url": "js/anychart-linear-gauge.min.js",
+      "sri": "sha384-vne0YNOETu315hZbsMlqFyCi/3Fyuur+qeqJwnvaJ0Hf4EpxdVVhrdyDmRNmQj4k",
+      "size": 64678,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "linear-gauge-part",
+        "theme-linear-gauge"
+      ]
+    },
+    "mekko": {
+      "url": "js/anychart-mekko.min.js",
+      "sri": "sha384-0dEUr8Josvb7E5w4iUG1zI5u/8tLezBNSCXLezvsJqp0DxEZmnyr4XzP0+yC9cDN",
+      "size": 10135,
+      "parts": [
+        "mekko",
+        "theme-mekko"
+      ]
+    },
+    "pareto": {
+      "url": "js/anychart-pareto.min.js",
+      "sri": "sha384-aYk4grCVo271ujHeQrkd99nuVh7MOcEAeKVSGHuotKsv1Fkn8NVaLgTjbPhbIcSN",
+      "size": 9014,
+      "parts": [
+        "pareto",
+        "theme-pareto"
+      ]
+    },
+    "pyramid-funnel": {
+      "url": "js/anychart-pyramid-funnel.min.js",
+      "sri": "sha384-DHADWPz01pdmdONHx2cGta/U1lPTcAiyoFn1WNK/679he0ck+0SlY4SA3iMouoi/",
+      "size": 33210,
+      "parts": [
+        "pyramid-funnel",
+        "theme-pyramid-funnel"
+      ]
+    },
+    "resource": {
+      "url": "js/anychart-resource.min.js",
+      "sri": "sha384-gPWIsEzq74v6v9MhefvXi8aCKd63yjdH5gQN7AYDdfCRnSlcxOogfTEm6xBKbvtn",
+      "size": 88841,
+      "parts": [
+        "gantt-base",
+        "resource",
+        "theme-resource"
+      ]
+    },
+    "sparkline": {
+      "url": "js/anychart-sparkline.min.js",
+      "sri": "sha384-8PtOKuXtNeaHqcBqkTTbP5uA149YExQpFeK9k3EveSLqrh9udp05zF7FgGumpQZD",
+      "size": 34070,
+      "parts": [
+        "sparkline",
+        "theme-sparkline"
+      ]
+    },
+    "stock": {
+      "url": "js/anychart-stock.min.js",
+      "sri": "sha384-87EdJPdAGV+0WydJkF1/X8onIQe8M1SXCq8MHm3D6JW0jAi4rT8mMh24dI4zh+01",
+      "size": 292040,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "stock",
+        "theme-stock"
+      ]
+    },
+    "venn": {
+      "url": "js/anychart-venn.min.js",
+      "sri": "sha384-ZEQkKdWprsxCnjhDhAzfn8eaakCR/HXWIH6gTOGjeQJaUphY1icsclidew1M1s0F",
+      "size": 34684,
+      "parts": [
+        "venn",
+        "theme-venn"
+      ]
+    },
+    "waterfall": {
+      "url": "js/anychart-waterfall.min.js",
+      "sri": "sha384-qIlaN0yhZOB/+3vMOBfdXq6KHhpKVJlp1Ff8TOKd18ZhnY2qcOccltlsAHS2YCEv",
+      "size": 43570,
+      "parts": [
+        "waterfall",
+        "theme-waterfall"
+      ]
+    },
+    "cartesian": {
+      "url": "js/anychart-cartesian.min.js",
+      "sri": "sha384-XD2BUFwLIKh3IfcDCjUY4/8xg3+wdMDThETkfbVzmqZZF6CbC8In84r2C3ly1ZPl",
+      "size": 28546,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "cartesian",
+        "theme-cartesian"
+      ]
+    },
+    "circle-packing": {
+      "url": "js/anychart-circle-packing.min.js",
+      "sri": "sha384-Ak3LkreqFhoPWVEoOJ4g9T5wzzm0kbSv42Hx8z7Ch7P0AXsYbaxdcQEUUjEG6jeP",
+      "size": 29650,
+      "parts": [
+        "tree-data",
+        "color-scales",
+        "theme-color-scales",
+        "circle-packing-part",
+        "theme-circle-packing"
+      ]
+    },
+    "scatter": {
+      "url": "js/anychart-scatter.min.js",
+      "sri": "sha384-z4QnEEeUVF7kCMX+LQk3YT45HDYHUuL9hUFeeSbnzEIywSmv+EDHpHYQJZfQOsK0",
+      "size": 33124,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "cartesian",
+        "theme-cartesian",
+        "scatter",
+        "theme-scatter"
+      ]
+    },
+    "pie": {
+      "url": "js/anychart-pie.min.js",
+      "sri": "sha384-gXDF37dQaZmPtLIpvPvQW/pd9RuNUQzqd4F0+99qLSDJYZXhVWSBYE2P/UEHnhHP",
+      "size": 53066,
+      "parts": [
+        "pie",
+        "theme-pie"
+      ]
+    },
+    "radar": {
+      "url": "js/anychart-radar.min.js",
+      "sri": "sha384-oAmgaZeILATgJFMthKhbo42cHaPho2d9NESL1inI29Jjm+DeFokQv4S8A3kZVLXM",
+      "size": 38153,
+      "parts": [
+        "radar-polar-base",
+        "radar-part",
+        "theme-radar"
+      ]
+    },
+    "polar": {
+      "url": "js/anychart-polar.min.js",
+      "sri": "sha384-8yvLQ1U9N+XAp1xrMqLBerPJRIgi7ixxc5iftImuciqHvdblgsbJBJPQiP1uw75D",
+      "size": 51937,
+      "parts": [
+        "radar-polar-base",
+        "polar-part",
+        "theme-polar"
+      ]
+    },
+    "gantt": {
+      "url": "js/anychart-gantt.min.js",
+      "sri": "sha384-shZh9tQ8EBnb/CwingVWrisvPhcl29lOaO11LQHFOqT6fnFn0c2fUNytkCiOMnnO",
+      "size": 235331,
+      "parts": [
+        "tree-data",
+        "gantt-base",
+        "gantt-part",
+        "theme-gantt"
+      ]
+    },
+    "heatmap": {
+      "url": "js/anychart-heatmap.min.js",
+      "sri": "sha384-V0M9yXabzLonigpV3w5iLIMh30FGOeg8uezJUJOZuy5SIEWgmk7yMAZeVyqd/6OC",
+      "size": 50344,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "heatmap-part",
+        "theme-heatmap"
+      ]
+    },
+    "map": {
+      "url": "js/anychart-map.min.js",
+      "sri": "sha384-Szt83Yx/SQdSQNnCKw127vwJltQR/eUtw5VXrf13nX50gATyyKFo1EDU7N9/YARq",
+      "size": 223262,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "map-part",
+        "theme-map"
+      ]
+    },
+    "pert": {
+      "url": "js/anychart-pert.min.js",
+      "sri": "sha384-tJkFvRDaCEf01o9L2stk29vsLn3jF2RvIBYc0ThldzHBnGBm3K4hTFqePTD8QQRR",
+      "size": 37309,
+      "parts": [
+        "tree-data",
+        "pert",
+        "theme-pert"
+      ]
+    },
+    "tag-cloud": {
+      "url": "js/anychart-tag-cloud.min.js",
+      "sri": "sha384-SG5gzZZMVV8KdpxCpUh/aHkgKle9OstxTW+WSaXSvAZUp0QREdf28FRhvxM/25tD",
+      "size": 40616,
+      "parts": [
+        "color-scales",
+        "theme-color-scales",
+        "tag-cloud-part",
+        "theme-tag-cloud"
+      ]
+    },
+    "timeline": {
+      "url": "js/anychart-timeline.min.js",
+      "sri": "sha384-Cxkvk7pC7v6uU1n0gR7uI14cc+EqJbG7Um8Vf9xZjFZxfEmSjanFpNy3bj6MUosZ",
+      "size": 35280,
+      "parts": [
+        "timeline",
+        "theme-timeline"
+      ]
+    },
+    "treemap": {
+      "url": "js/anychart-treemap.min.js",
+      "sri": "sha384-kZBDpbzR91f8Z+zzKZbKT7IbcC6Cca60Wzh20R60Vzc+EsD8brkPZcjv4zXEiYiD",
+      "size": 39493,
+      "parts": [
+        "tree-data",
+        "color-scales",
+        "theme-color-scales",
+        "treemap-part",
+        "theme-treemap"
+      ]
+    },
+    "sunburst": {
+      "url": "js/anychart-sunburst.min.js",
+      "sri": "sha384-+0AnAIn3cg9Z/YIWLTqjFg2irpTSZSTOxusrmyeGUrWUxV6G6OhiZ4mk9UrpgF+P",
+      "size": 34636,
+      "parts": [
+        "tree-data",
+        "sunburst",
+        "theme-sunburst"
+      ]
+    },
+    "org": {
+      "url": "js/anychart-org.min.js",
+      "sri": "sha384-i5dMh/KryPj1tJHe/U4BJuF68gOcfBcMyLaH/4Jwy1/MAIfISYbUlwzQf9fBU/hC",
+      "size": 71981,
+      "parts": [
+        "tree-data",
+        "org",
+        "theme-org"
+      ]
+    },
+    "sankey": {
+      "url": "js/anychart-sankey.min.js",
+      "sri": "sha384-n5mG6LBDJGpKMF68OUijr5/3HCiJMez7xtj4hW6uv9h7M0EKg0YYCKHulGve54mv",
+      "size": 22839,
+      "parts": [
+        "sankey",
+        "theme-sankey"
+      ]
+    },
+    "surface": {
+      "url": "js/anychart-surface.min.js",
+      "sri": "sha384-BqHHcHHrx0oPXnyka3cZ5JyrLiclRPGeCKAmXlwV2k7ZxCRyp/bSzgV0ryvceJ4O",
+      "size": 49266,
+      "parts": [
+        "surface",
+        "color-scales",
+        "theme-color-scales",
+        "theme-surface"
+      ]
+    },
+    "wordtree": {
+      "url": "js/anychart-wordtree.min.js",
+      "sri": "sha384-5e8tEzivN99K7pjmPofFX5YA9mjPiqjH4PvRNx2OBIb8FLkPYXtYoJBPZp+/croW",
+      "size": 14464,
+      "parts": [
+        "tree-data",
+        "wordtree",
+        "theme-wordtree"
+      ]
+    },
+    "graph": {
+      "url": "js/anychart-graph.min.js",
+      "sri": "sha384-kcmPFbsRYu165dlVIeEEacM7BlLv3UUmiLk4uErDD1ERBl/+KcjfxLNZbxa0QMgy",
+      "size": 50996,
+      "parts": [
+        "graph",
+        "theme-graph"
+      ]
+    },
+    "stream": {
+      "url": "js/anychart-stream.min.js",
+      "sri": "sha384-Lqyzc2nAz8CMQ8P6EpUWdc6vtQMUJmwxKA353zDdTmolewP8hvqY1bxJP/wmJBzM",
+      "size": 19095,
+      "parts": [
+        "cartesian",
+        "stream",
+        "theme-stream"
+      ]
+    },
+    "arc": {
+      "url": "js/anychart-arc.min.js",
+      "sri": "sha384-hyE1k2+PyyLteBtxOYNi6YURtUBuQhLmWPzlfhGjk+FFDdSfzhodDMlwFjO37EJn",
+      "size": 71998,
+      "parts": [
+        "arc-part",
+        "theme-arc"
+      ]
+    },
+    "dependency-wheel": {
+      "url": "js/anychart-dependency-wheel.min.js",
+      "sri": "sha384-BABOCIlCiMLNuVJ1kaPEaulmX7ZH8SobmR+aT4ktckz2hdTN1oJnfPDbAtX6oWdf",
+      "size": 44970,
+      "parts": [
+        "dependency-wheel-part",
+        "theme-dependency-wheel"
+      ]
+    },
+    "data-sheet": {
+      "url": "js/anychart-data-sheet.min.js",
+      "sri": "sha384-z5g4mgcEnD/LtbWDP6Ho2DZgKxQgu1firD5qOB3MQfU7kjkeA5BQNqev5akkqLza",
+      "size": 108147,
+      "parts": [
+        "data-sheet-part",
+        "theme-data-sheet"
+      ]
+    },
+    "waffle": {
+      "url": "js/anychart-waffle.min.js",
+      "sri": "sha384-yKRkr7H3m+6STXar7cmzd86AnQ3FHmGqSyRNNOcgXKlLP+DEwkoXxf5XToOjlt3j",
+      "size": 24688,
+      "parts": [
+        "waffle",
+        "theme-waffle"
+      ]
+    }
+  }
+}
